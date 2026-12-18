@@ -1,0 +1,8 @@
+{
+  "_about": "Brass as the SDK's plates have it: the diffuse's colour by brightness (0-1), and the specular map's highlight.",
+  "finish": {
+    "colour_ramp": [[0.0, [40, 31, 13]], [0.25, [78, 62, 27]], [0.5, [110, 90, 39]], [0.75, [156, 125, 54]], [0.95, [235, 195, 85]], [1.0, [245, 210, 100]]],
+    "highlight": [211, 181, 87],
+    "highlight_low": 0.5
+  }
+}

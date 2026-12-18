@@ -1,0 +1,39 @@
+# caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# editors, operating systems
+.vs/
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# what the examples make out of the SDK's files
+examples/work/
+
+# taken out of the game, the SDK or a mod: not ours to publish
+stock/
+*.umod
+*.assets
+*.resS
+*.rgba.gz
+stock-*.png
+*stock_hat.json
+*stock_body.json
+*stock_textures.json

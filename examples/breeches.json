@@ -1,0 +1,18 @@
+{
+  "_about": "White breeches with a buttoned band below the knee, white stockings and black half-gaiters, over the SDK soldier's trousers (heights in cm above the soles). slim_leg: the gaitered lower legs the SDK's mesh hides under the trousers, for a mesh of yours that shows them.",
+  "raster": "work/uniform_lod0.npz",
+  "uvmap": "work/BritishInfantry_UVmap.png",
+  "seeds": [[230, 1500], [700, 1500]],
+  "keep": { "circles": [[354, 1092, 10], [487, 1092, 11], [589, 1091, 10], [449, 1091, 9], [379, 1118, 11], [558, 1116, 10]],
+            "image": "work/BritishInfantry_Diffuse.png", "below": 0.75 },
+  "output": "work/breeches_overlay.png",
+  "colors": { "breeches": "#C4C2B8", "stockings": "#CDCDC7", "gaiters": "#1F1E1D", "buttons": "#A9A79F", "buckle": "#B5B3AB", "gaiter_buttons": "#2C2B29" },
+  "breeches_from": 45.4,
+  "band": 3.6,
+  "gaiter_top": 28.6,
+  "knee_buttons": { "count": 3, "first": 1.4, "pitch": 2.4, "r": 0.45, "forward": 0.8 },
+  "buckle": { "w": 2.0, "h": 1.7, "bar": 0.3, "forward": 0.4 },
+  "slim_leg": { "seed": [1100, 1800], "box": [867, 1604, 1425, 2043], "mesh": "work/uniform_lod0.json", "below": 50, "button_x": 1058, "output": "work/slim_leg_overlay.png",
+    "flat_normal": { "strength": 0.7, "output": "work/slim_leg_flat_normal.png" },
+    "flat_ao": { "strength": 0.6, "output": "work/slim_leg_flat_ao.png" } }
+}

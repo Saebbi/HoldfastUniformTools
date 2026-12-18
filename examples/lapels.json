@@ -1,0 +1,18 @@
+{
+  "_about": "Broad lapels on the coat's front, meeting down the middle, from the neck to the waist: a coverage mask for texpaint's shape op (recipe.json gives them their colour). In cm on the SDK figure; mesh/coat_design.py explains the coordinates.",
+  "raster": "work/uniform_lod0.npz",
+  "coat_rect": [0, 0, 1310, 1060],
+  "not_coat": [[940, 940, 370, 120], [1230, 665, 80, 395], [930, 650, 360, 172], [0, 0, 120, 36], [1292, 530, 18, 140], [0, 70, 16, 18], [300, 830, 760, 170], [360, 1050, 250, 10], [540, 0, 285, 50], [1100, 825, 45, 55], [0, 624, 180, 40], [1150, 624, 160, 40]],
+  "_not_coat": "the soldier's kit, collar and straps, which share that part of the texture",
+  "front": {
+    "axis_x": -147.85,
+    "box": [-16, 16, 88, 150], "y_limit": -190, "layer": 2.5,
+    "neck": [[-14, 139.6], [-12, 139.8], [-10, 140.0], [-8, 140.5], [-7, 140.9], [-6, 140.6], [-5, 139.3], [-4, 138.4], [-3, 137.8], [-2, 137.4], [-1, 137.1], [0, 136.9], [1, 136.7], [2, 136.7], [3, 136.8], [4, 137.0], [5, 137.2], [6, 137.5], [7, 137.8], [8, 138.6], [9, 139.5], [10, 141.4], [12, 141.6], [14, 141.6]],
+    "lapels": {
+      "centre": 1.1,
+      "edge": [[11.4, 142.0], [10.95, 134.9], [9.95, 130.0], [9.12, 125.4], [8.67, 121.0], [8.34, 116.4], [8.3, 111.7], [8.3, 95.4]],
+      "bottom": 95.4, "corner": 0.8, "above_neck": 0.35,
+      "out": "work/mask-lapels.png"
+    }
+  }
+}

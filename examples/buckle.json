@@ -1,0 +1,14 @@
+{
+  "_about": "A brass buckle for that sash, and its shadow on it. tile: where on the texture the buckle you model is mapped; scale: texture pixels a cm there.",
+  "raster": "work/uniform_lod0.npz",
+  "finish": "brass.json",
+  "out": "work",
+  "preview": "work/buckle-preview.png", "preview_stripe": "#1F3A6B",
+  "z": 106.0,
+  "middle": -146.8,
+  "width": 7.8, "height": 8.6, "bar": 1.05, "corner": 1.4, "centre_bar": 0.75,
+  "prong": 0.6, "prongs": [2.0, -2.0],
+  "tile": [1162, 1378, 101, 101], "scale": 10.6,
+  "brightness": 0.8, "edge": 0.6, "grain": 0.05, "smoothness": 0.62,
+  "shadow": { "strength": 0.6, "reach": 0.7, "drop": 0.12 }
+}

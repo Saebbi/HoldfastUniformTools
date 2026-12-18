@@ -1,0 +1,12 @@
+{
+  "_about": "A sergeant's waist sash: crimson with a blue stripe, 8 cm wide, 102-110 cm above the soles of the 187 cm SDK figure.",
+  "raster": "work/uniform_lod0.npz",
+  "output": "work/sash_overlay.png",
+  "mask": "work/sash_mask.png",
+  "rect": [0, 0, 1300, 660],
+  "z": [102, 110],
+  "color": "#7D1426",
+  "stripe": { "color": "#1F3A6B", "width": 0.2 },
+  "rib": 0.5,
+  "shadow": 0.8
+}

@@ -1,0 +1,12 @@
+{
+  "_about": "The SDK's British soldier in another regiment's dress: blue lapels, a sash, chevrons and tartan trousers. Run Prepare.ps1, then mesh/coat_design.py with lapels.json, mesh/sash_overlay.py with sash.json, mesh/chevron_overlay.py with chevrons.json and mesh/tartan.py with tartan.json; texpaint.ps1 says what each op does.",
+  "source": "work/BritishInfantry_Diffuse.png",
+  "output": "work/Example_Diffuse.png",
+  "ops": [
+    { "op": "recolor", "note": "the red cloth under the loops turns blue inside the lapels; the white lace stays", "rects": [[0, 0, 1310, 680]], "shape_mask": "work/mask-lapels.png",
+      "hue": [340, 20], "sat_min": 0.35, "val": [0.05, 1], "color": "#1F3A6B" },
+    { "op": "overlay", "note": "the sash, creased with the coat", "image": "work/sash_overlay.png", "shading": 0.6 },
+    { "op": "overlay", "note": "the chevrons, creased with the sleeves", "image": "work/chevron_overlay.png", "shading": 0.6 },
+    { "op": "overlay", "note": "the trousers' check, with the trousers' folds", "image": "work/tartan_overlay.png", "shading": 0.8 }
+  ]
+}

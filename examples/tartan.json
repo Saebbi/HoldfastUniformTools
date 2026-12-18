@@ -1,0 +1,15 @@
+{
+  "_about": "Trousers in a blue and green check (the plain Black Watch colours), a full repeat every 12 cm. seeds: a texel on each leg's island; keep: the trousers' buttons.",
+  "raster": "work/uniform_lod0.npz",
+  "uvmap": "work/BritishInfantry_UVmap.png",
+  "seeds": [[230, 1500], [700, 1500]],
+  "output": "work/tartan_overlay.png",
+  "colors": { "B": "#24304F", "K": "#17181A", "G": "#24452F" },
+  "sett": "B/24 K4 B4 K4 B4 K20 G24 K6 G24 K20 B22 K4 B/4",
+  "sett_cm": 12,
+  "weft_at": 50,
+  "twill": 0.12,
+  "twill_cm": 0.35,
+  "keep": { "circles": [[354, 1092, 10], [487, 1092, 11], [589, 1091, 10], [449, 1091, 9], [379, 1118, 11], [558, 1116, 10]],
+            "image": "work/BritishInfantry_Diffuse.png", "below": 0.75 }
+}

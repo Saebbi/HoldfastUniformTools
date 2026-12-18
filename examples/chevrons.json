@@ -1,0 +1,13 @@
+{
+  "_about": "Four chevrons of white lace with a blue stripe down the middle, point up, on both upper arms. Distances in cm along the arm from the body's centre: the shoulder's wing reaches 23, the elbow is at 42.5, the cuff's seam at 59.8.",
+  "raster": "work/uniform_lod0.npz",
+  "output": "work/chevron_overlay.png",
+  "rect": [1312, 0, 588, 536],
+  "centre_x": -146.5,
+  "apexes": [25.5, 29.9, 34.4, 38.9],
+  "drop": 6.0,
+  "overshoot": 1.5,
+  "lace": { "width": 1.27, "color": "#B8B1A3", "noise": 0.04 },
+  "stripes": [ { "color": "#1F3A6B", "from": 0.0, "to": 0.12 } ],
+  "shadow": { "width": 0.12, "alpha": 0.35 }
+}
