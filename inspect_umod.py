@@ -161,7 +161,7 @@ def main():
                 sleeves = d.get('firstPersonSleeveColors') or []
                 fps.append('%s %s/%s' % (models[i] if i < len(models) else '?', cuffs[i] if i < len(cuffs) else '?',
                                          sleeves[i] if i < len(sleeves) else '?'))
-        variants = ', '.join(u.split('-', 2)[-1] for u in (d.get('uniforms') or []))
+        variants = ', '.join(u.split('-', 2)[-1] for u in (d.get('uniforms') or [])) or ('head pack: ' + ', '.join(d.get('headNames') or []) if d.get('isGlobalHeadPack') else '')
         print('  %-28s %-11s %-20s %-8s %-30s %-28s %-15s %s' % (
             d['_gameObject'], d.get('factionCountry'), d.get('playerClass'), d.get('regimentName'), variants,
             '; '.join(sorted(set(fps))), d.get('allowedSpecialCarryableObject'), d.get('spawnMenuSprite')))
@@ -182,9 +182,13 @@ def main():
         name = d['_gameObject']
         if not d.get('regimentName'):
             problems.append('%s: regimentName is empty' % name)
-        if not d.get('spawnMenuSprite'):
+        # a head pack adds its heads to the list every uniform with the game's heads offers, and has no uniform of its own
+        pack = d.get('isGlobalHeadPack') and not d.get('uniforms')
+        if pack and not [h for h in d.get('heads') or [] if h]:
+            problems.append('%s: a head pack without heads' % name)
+        if not pack and not d.get('spawnMenuSprite'):
             problems.append('%s: no Uniform Sprite (spawnMenuSprite)' % name)
-        if not d.get('uniforms'):
+        if not pack and not d.get('uniforms'):
             problems.append('%s: no uniform variants' % name)
         for u in d.get('uniforms') or []:
             if u not in exported:
@@ -222,15 +226,28 @@ def main():
         if n > 1:
             problems.append('uniform prefab %r is shared by %s; each definition needs a prefab of its own' % (
                 u, ', '.join(d['_gameObject'] for d in defs if u in (d.get('uniforms') or []))))
+    # and a head's, so each definition that brings heads needs its own; with the game's heads off there must be one to wear
+    for h, n in Counter(h for d in defs for h in d.get('heads') or [] if h).items():
+        if h not in exported:
+            problems.append('head prefab %r is not exported' % h)
+        if n > 1:
+            problems.append('head prefab %r is shared by %s; each definition needs a prefab of its own' % (
+                h, ', '.join(d['_gameObject'] for d in defs if h in (d.get('heads') or []))))
+    for d in defs:
+        own = [h for h in d.get('heads') or [] if h]
+        if d.get('useGlobalHeadSystem') is False and not own:
+            problems.append("%s: the game's heads are off (useGlobalHeadSystem) and it lists none of its own" % d['_gameObject'])
+        if own and len([s for s in d.get('headSprites') or [] if s]) != len(own):
+            problems.append('%s: %d heads but %d head sprites' % (d['_gameObject'], len(own), len([s for s in d.get('headSprites') or [] if s])))
     # first-person arms too are found by the faction written on their prefab, so one can't serve two factions
     arms_in = defaultdict(set)
     for d in defs:
         for fp in d.get('firstPersons') or []:
             if fp:
                 arms_in[fp].add(d.get('factionCountry'))
-    for item in comps.get('ClientFirstPersonItemModOverload', []) + comps.get('ClientUniformItemModOverload', []):
+    for item in comps.get('ClientFirstPersonItemModOverload', []) + comps.get('ClientUniformItemModOverload', []) + comps.get('ClientHeadItemModOverload', []):
         arms = item['_gameObject']
-        for f in arms_in.get(arms, set()) | {d.get('factionCountry') for d in defs if arms in (d.get('uniforms') or [])}:
+        for f in arms_in.get(arms, set()) | {d.get('factionCountry') for d in defs if arms in (d.get('uniforms') or []) + (d.get('heads') or [])}:
             if f != item.get('factionCountry'):
                 problems.append('%r is the %s faction\'s, but a %s entry names it' % (arms, item.get('factionCountry'), f))
     for d in defs:

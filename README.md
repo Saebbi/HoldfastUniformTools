@@ -57,6 +57,7 @@ Run everything from this folder. Each file explains its options at the top.
 | --- | --- |
 | `inspect_umod.py` | Lists what is in a `.umod` and checks it for mistakes that break uniforms or flags in game |
 | `umod_uniform.py` | Takes one uniform out of a `.umod` |
+| `repack_umod.py` | Makes a built `.umod` smaller without changing anything in it, by packing like textures side by side; checks the result against the original and keeps a backup. Uniforms that share much of their textures gain the most |
 | `restore_prefabs.py` | Repairs the mod's prefabs after a Build Mod that was stopped halfway |
 | `make-preview.ps1` | Makes the Steam Workshop preview picture |
 
@@ -69,6 +70,7 @@ Close Unity before running these. They put their editor scripts in `Assets\Holdf
 | `unity/Add-UniformVariant.ps1` | Adds a uniform for another class from one you have already made |
 | `unity/Add-Flag.ps1` | Adds a regimental flag, with a cloth that hangs from its pike as the game's own do |
 | `unity/Add-RevolutionFaction.ps1` | Puts your British uniforms in the American Revolution British faction too |
+| `unity/Add-RepackAfterBuild.ps1` | Run once: from then on Build Mod runs `repack_umod.py` by itself when it finishes. `-Remove` takes it out again |
 | `unity/Render-SpawnSprites.ps1` | Renders the spawn menu's pictures and links them |
 | `unity/Get-StockUniform.ps1` | Takes a hat or uniform out of the game, textures included |
 | `unity/FirstPersonArms.cs` | For your own editor scripts: first-person arms cut from your uniform |
